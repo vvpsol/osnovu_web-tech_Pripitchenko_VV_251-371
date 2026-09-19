@@ -1,0 +1,49 @@
+body {
+	margin: 20px;
+	font-size: 20px;
+	font-family: 'Rubik', sans-serif;
+}
+
+p{
+	padding: 15px;
+}
+
+a {
+	font-size: 25px;
+	color: black;
+	padding: 10px;
+	text-decoration: none;
+}
+
+a:hover {
+	color: orange;
+}
+
+img {
+	width:600px;
+	padding: 10px;
+}
+
+table {
+	border-collapse: collapse;
+	margin: 10px;
+	text-align: center;
+}
+
+table, th, td {
+	border: 1px solid black;
+}
+
+td, th {
+	padding: 10px;
+}
+
+footer {
+	background-color: black;
+	color: white;
+	padding: 15px;
+}
+
+main {
+	margin-bottom: 50px;
+}
