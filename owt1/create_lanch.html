@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>основы веб технологий</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1>Food Construct</h1>
+<nav>
+<a href="index.html">О наc</a>
+<a href="" class="active">Собрать ланч</a>
+<a href="">Заказы</a>
+<a href="#contact">Контакты</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>Супы</h2>
+<div>
+<div>
+<img src="суп_куриный.jpg" alt="суп куриный">
+<p>270p</p>
+<p>суп куриный</p>
+<p class="price">400г</p>
+<button id="1">Добавить</button>
+</div>
+<div>
+<img src="суп_овощной.jpg" alt="суп овощной">
+<p>300p</p>
+<p>суп овощной</p>
+<p class="price">450г</p>
+<button id="2">Добавить</button>
+</div>
+<div>
+<img src="суп_томатный.jpg" alt="суп томатный">
+<p>300p</p>
+<p>суп томатный</p>
+<p class="price">500г</p>
+<button id="3">Добавить</button>
+</div>
+</div>
+<h2>Основные блюда</h2>
+<div>
+<div>
+<img src="картошка.jpg" alt="картошка">
+<p>160p</p>
+<p>картошка</p>
+<p class="price">250г</p>
+<button id="4">Добавить</button>
+</div>
+<div>
+<img src="котлета.jpeg" alt="котлета">
+<p>200p</p>
+<p>котлета</p>
+<p class="price">350г</p>
+<button id="5">Добавить</button>
+</div>
+<div>
+<img src="рыба.jpg" alt="рыба">
+<p>300p</p>
+<p>рыба</p>
+<p class="price">200г</p>
+<button id="6">Добавить</button>
+</div>
+</div>
+<h2>Напитки</h2>
+<div>
+<div>
+<img src="чай.jpg" alt="чай">
+<p>90p</p>
+<p>чай</p>
+<p class="price">250г</p>
+<button id="7">Добавить</button>
+</div>
+<div>
+<img src="вишнёвый_сок.jpg" alt="вишнёвый сок">
+<p>150p</p>
+<p>вишнёвый сок</p>
+<p class="price">250г</p>
+<button id="8">Добавить</button>
+</div>
+<div>
+<img src="вода.jpg" alt="вода">
+<p>50p</p>
+<p>вода</p>
+<p class="price">250г</p>
+<button id="9">Добавить</button>
+</div>
+</div>
+</section>
+<form action="https://httpbin.org/post" method="POST">
+<section class="formal">
+<h2 class="sep">Сделать заказ</h2>
+<div>
+<div>
+<h3>Ваш заказ</h3>
+<h3>Суп</h3>
+<select id="11" name="суп" required>
+  <option value="" disabled selected>Сделайте выбор</option>
+  <option value="суп куриный">суп куриный</option>
+  <option value="суп овощной">суп овощной</option>
+  <option value="суп томатный">суп томатный</option>
+</select>
+<h3>Основное блюдо</h3>
+<select id="22" name="основное блюдо" required>
+  <option value="" disabled selected>Сделайте выбор</option>
+  <option value="картошка">картошка</option>
+  <option value="котлета">котлета</option>
+  <option value="рыба">рыба</option>
+</select>
+<h3>Напиток</h3>
+<select id="33" name="напиток" required>
+  <option value="" disabled selected>Сделайте выбор</option>
+  <option value="чай">чай</option>
+  <option value="вишнёвый сок">вишнёвый сок</option>
+  <option value="вода">вода</option>
+</select>
+<h3>Коментарии к заказу</h3>
+<textarea></textarea>
+</div>
+<div>
+<h3>Ваши данные</h3>
+<h3>Имя</h3>
+<input required>
+<h3>Email</h3>
+<input type="email" required name="email">
+<label>
+<input type="checkbox" checked name="sale">
+Получать информацию о скидках и акциях
+</label>
+<h3>Номер телефона</h3>
+<input type="tel" required name="телефон">
+<h3>Адрес доставки</h3>
+<input required name="адрес">
+<h3>Время доставки</h3>
+<label>
+<input type="radio" name="mtime" id="mtime" checked value="no">
+Как можно скорее
+</label>
+<label>
+<input type="radio" name="mtime" value="yes">
+К указанному времени
+</label>
+<input type="time" min="07:00" max="23:00" step="300" id="time" name="time">
+<div>
+<button type="reset">Сбросить</button>
+<button type="submit">Отправить</button>
+</div>
+</div>
+</div>
+</section>
+</form>
+</main>
+<footer>
+<p id="contact">Позвонить нам +7-000-000-00-00</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
