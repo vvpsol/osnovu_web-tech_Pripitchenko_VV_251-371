@@ -47,14 +47,8 @@ function createselect(item) {
 		<option value="${item.keyword}">${item.name} ${item.price}Р</option>
     `;
 }
-
-async function loadDishes() {
-    const response = await fetch('https://edu.std-900.ist.mospolytech.ru/labs/api/dishes');
-    menu = await response.json();
-
-    menu.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-
-    menu.forEach((item, index) => {
+menu.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+menu.forEach((item, index) => {
 	if (sel[item.category].value==""){
 		const container = containers[item.category];
 		container.insertAdjacentHTML('beforeend', createcard(item, index));
@@ -69,11 +63,6 @@ async function loadDishes() {
 		}
 	}
 });
-}
-
-loadDishes();
-
-
 document.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-keyword]');
     if (!btn) return;
@@ -111,36 +100,49 @@ update();
 
 form.addEventListener('submit', function (event) {
     const data = new FormData(form);
+
     const soup   = data.get('select-soup');
     const dish   = data.get('select-dish');
     const salat  = data.get('select-salat');
     const desert = data.get('select-desert');
     const drink  = data.get('select-drink');
-	if (!soup && !dish && !salat && !drink) {
+
+    // 1. ничего не выбрано
+    if (!soup && !dish && !salat && !drink) {
         event.preventDefault();
         showModal('Ничего не выбрано. Выберите блюда для заказа.');
         return;
     }
+
+    // 2. выбран только суп
     if (!drink) {
         event.preventDefault();
         showModal('Выберете напиток.');
         return;
     }
+
+    // 3. выбрано только основное
     if (soup && !salat && !dish) {
         event.preventDefault();
         showModal('Выберете главное блюдо/салат.');
         return;
     }
+
+    // 4. выбран только салат
     if (salat && !soup && !dish) {
         event.preventDefault();
         showModal('Выберете суп или главное блюдо.');
         return;
     }
+
+    // 5. выбраны только десерт и/или напиток
     if (!soup && !dish && !salat && drink) {
         event.preventDefault();
         showModal('Выберете главное блюдо.');
         return;
     }
+
+    // если ни одна проверка не сработала — форма уходит
 });
 
 function showModal(message) {
@@ -152,11 +154,13 @@ function showModal(message) {
       <button type="button">Ок</button>
     </div>
   `;
+
   overlay.addEventListener('click', function (event) {
     if (event.target === overlay || event.target.tagName === 'BUTTON') {
       overlay.remove();
     }
   });
+
   document.body.appendChild(overlay);
 }
 
