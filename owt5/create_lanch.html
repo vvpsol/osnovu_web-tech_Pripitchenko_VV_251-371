@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>основы веб технологий</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1>Food Construct</h1>
+<nav>
+<a href="index.html">О наc</a>
+<a href="" class="active">Собрать ланч</a>
+<a href="">Заказы</a>
+<a href="#contact">Контакты</a>
+</nav>
+</header>
+<main>
+<section id="menu_section">
+<h2>Супы</h2>
+<select id="sel-soup" class="filtr">
+	<option value="">Все</option>
+	<option value="meat">Мясной</option>
+	<option value="fish">Рыбный</option>
+	<option value="vegan">Вегатерианский</option>
+</select>
+<div id="selected-soup"></div>
+<h2>Основные блюда</h2>
+<select id="sel-dish" class="filtr">
+	<option value="">Все</option>
+	<option value="meat">Мясной</option>
+	<option value="fish">Рыбный</option>
+	<option value="vegan">Вегатерианский</option>
+</select>
+<div id="selected-dish"></div>
+<h2>Салаты</h2>
+<select id="sel-salat" class="filtr">
+	<option value="">Все</option>
+	<option value="meat">Мясной</option>
+	<option value="fish">Рыбный</option>
+	<option value="vegan">Вегатерианский</option>
+</select>
+<div id="selected-salat"></div>
+<h2>Десерты</h2>
+<select id="sel-desert" class="filtr">
+	<option value="">Все</option>
+	<option value="small">Маленький</option>
+	<option value="medium">Средний</option>
+	<option value="big">Большой</option>
+</select>
+<div id="selected-desert"></div>
+<h2>Напитки</h2>
+<select id="sel-drink" class="filtr">
+	<option value="">Все</option>
+	<option value="hot">Горячий</option>
+	<option value="cool">Холодный</option>
+</select>
+<div id="selected-drink"></div>
+</section>
+<form action="https://httpbin.org/post" method="POST">
+<section class="formal">
+<h2 class="sep">Сделать заказ</h2>
+<div>
+<div>
+<h3>Ваш заказ</h3>
+<h3>Суп</h3>
+<select  id="select-soup" name="select-soup" class="selout" required>
+	<option value="">Блюдо не выбрано</option>
+</select>
+<h3>Основное блюдо</h3>
+<select id="select-dish" name="select-dish" class="selout" required>
+	<option value="">Блюдо не выбрано</option>
+</select>
+<h3>Салат</h3>
+<select id="select-salat" name="select-salat" class="selout" required>
+	<option value="">Салат не выбран</option>
+</select>
+<h3>Десерт</h3>
+<select id="select-desert" name="select-desert" class="selout" required>
+	<option value="">Десерт не выбран</option>
+</select>
+<h3>Напиток</h3>
+<select id="select-drink" name="select-drink" class="selout" required>
+	<option value="">Напиток не выбран</option>
+</select>
+<h3>Коментарии к заказу</h3>
+<textarea></textarea>
+</div>
+<div>
+<h3>Ваши данные</h3>
+<h3>Имя</h3>
+<input required>
+<h3>Email</h3>
+<input type="email" required name="email">
+<label>
+<input type="checkbox" checked name="sale">
+Получать информацию о скидках и акциях
+</label>
+<h3>Номер телефона</h3>
+<input type="tel" required name="телефон">
+<h3>Адрес доставки</h3>
+<input required name="адрес">
+<h3>Время доставки</h3>
+<label>
+<input type="radio" name="mtime" id="ftime" checked value="no">
+Как можно скорее
+</label>
+<label>
+<input type="radio" name="mtime" id="stime" value="yes">
+К указанному времени
+</label>
+<input type="time" min="07:00" max="23:00" step="300" id="time" name="time">
+<div>
+<button type="reset">Сбросить</button>
+<button type="submit">Отправить</button>
+</div>
+</div>
+</div>
+</section>
+</form>
+</main>
+<footer>
+<p id="contact">Позвонить нам +7-000-000-00-00</p>
+</footer>
+<script src="menu.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
